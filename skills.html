@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-primary": "#00363a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#74f5ff",
+                        "primary-container": "#00f2ff",
+                        "surface": "#131313",
+                        "surface-variant": "#353534",
+                        "on-secondary": "#520072",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "background": "#131313",
+                        "secondary": "#ebb2ff",
+                        "on-primary-container": "#006a71",
+                        "outline-variant": "#3a494b",
+                        "secondary-container": "#b600f8",
+                        "outline": "#849495",
+                        "on-secondary-fixed": "#320047",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed": "#002022",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#2f3131",
+                        "on-error": "#690005",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#e1fdff",
+                        "tertiary-container": "#dbdbdb",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-secondary-container": "#fff6fc",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-highest": "#353534",
+                        "surface-tint": "#00dbe7",
+                        "on-tertiary-container": "#5e6060",
+                        "surface-container": "#201f1f",
+                        "tertiary": "#f7f8f8",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#00696f",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#f8d8ff"
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "spacing": {
+                        "margin-md": "40px",
+                        "gutter": "24px",
+                        "margin-lg": "80px",
+                        "margin-sm": "16px",
+                        "unit": "4px",
+                        "max-width": "1440px"
+                },
+                "fontFamily": {
+                        "headline-xl": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-md": ["Space Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Space Mono"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-xl-mobile": ["Space Grotesk"]
+                },
+                "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.15em", "fontWeight": "400"}],
+                        "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                }
+              },
+            },
+          }
+    </script>
+    <style>
+        body { background-color: #131313; scroll-behavior: smooth; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(0, 242, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+        .break-words-mobile {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;}
+
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.8), 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+    #mobile-menu {
+        display: none; /* نبدأ بـ none عشان مياخدش مساحة */
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease-in-out;
+    }
+    #mobile-menu.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* منع التداخل مع المحتوى الخلفي */
+    .menu-open-blur {
+        backdrop-filter: blur(20px) saturate(180%);
+        background: rgba(19, 19, 19, 0.95); /* خلفية داكنة قوية */
+    }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Navigation -->
+<!-- Navigation المحدث -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[100] rounded-2xl md:rounded-full border border-outline-variant/30 bg-surface/80 backdrop-blur-xl shadow-2xl transition-all duration-300">
+    <div class="flex justify-between items-center px-6 md:px-8 py-3">
+        <div class="font-display-lg text-[20px] md:text-headline-md tracking-widest text-primary">
+            M. ELDESOUKY
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-gutter">
+            <a class="font-headline-md text-headline-md font-medium text-primary-container border-b-2 border-primary-container pb-1" href="home.html">Home</a>
+            <a class="font-headline-md text-headline-md font-medium text-on-surface-variant hover:text-primary transition-colors" href="skills.html">Skills</a>
+            <a class="font-headline-md text-headline-md font-medium text-on-surface-variant hover:text-primary transition-colors" href="content.html">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <a href="https://wa.me/201282459674" target="_blank" class="hidden sm:block">
+                <button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md uppercase tracking-wider hover:scale-105 transition-all">
+                    Connect
+                </button>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button id="menu-toggle" class="md:hidden text-primary-container p-2 flex items-center justify-center">
+                <span class="material-symbols-outlined text-3xl transition-transform duration-300" id="menu-icon">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown المحسن -->
+    <div id="mobile-menu" class="md:hidden flex-col w-full border-t border-white/10 overflow-hidden menu-open-blur rounded-b-2xl">
+        <div class="flex flex-col p-6 gap-4">
+            <a class="font-headline-md text-xl text-primary-container py-3 px-4 rounded-xl bg-white/5" href="home.html">Home</a>
+            <a class="font-headline-md text-xl text-on-surface-variant py-3 px-4" href="skills.html">Skills</a>
+            <a class="font-headline-md text-xl text-on-surface-variant py-3 px-4" href="content.html">Contact</a>
+            <a href="https://wa.me/201282459674" class="mt-2 bg-primary-container text-on-primary-container py-4 rounded-xl font-bold text-center shadow-lg shadow-primary-container/20">
+                CONNECT NOW
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section with Ambient Particles -->
+<header class="relative min-h-[614px] flex flex-col items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="absolute inset-0 scanline opacity-20 pointer-events-none"></div>
+    <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(0,242,255,0.1),transparent_70%)]"></div>
+    <div class="relative z-10 text-center px-margin-md max-w-4xl">
+        <span class="font-label-md text-label-md text-primary-container tracking-[0.4em] uppercase mb-6 block">Creative Technologist</span>
+        <h1 class="font-display-lg text-headline-xl md:text-display-lg text-primary leading-tight mb-8">
+            M. ELDESOUKY
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto opacity-80">
+            Bridging the gap between cinematic storytelling and interactive software development through high-fidelity visual engineering.
+        </p>
+    </div>
+</header>
+
+<!-- باقي محتوى الصفحة (Main, Skills, Portfolio, etc.) نفس ما هو تماماً -->
+<main class="max-w-7xl mx-auto px-margin-md py-margin-lg space-y-margin-lg">
+    <!-- ... (نفس الكود الخاص بالـ Main) ... -->
+</main>
+
+<!-- سكريبت التحكم -->
+<script>
+const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('active');
+        
+        // تغيير الأيقونة مع تأثير دوران بسيط
+        menuIcon.style.transform = 'rotate(90deg)';
+        setTimeout(() => {
+            menuIcon.textContent = isOpen ? 'close' : 'menu';
+            menuIcon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        }, 150);
+        
+        // إضافة Blur خفيف للجسم عند فتح القائمة (اختياري)
+        if(isOpen) {
+            document.body.style.overflow = 'hidden'; // يمنع السكرول وهي مفتوحة
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
+
+    // قفل المنيو لو داس على أي لينك
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            menuIcon.textContent = 'menu';
+            document.body.style.overflow = '';
+        });
+    });
+</script>
+
+</body>
+</html>
+<main class="max-w-7xl mx-auto px-margin-md py-margin-lg space-y-margin-lg">
+<!-- Skills Section: The Neural Grid -->
+<section class="space-y-gutter" id="skills">
+<div class="flex items-center gap-4 mb-12">
+<div class="h-[1px] flex-grow bg-gradient-to-r from-transparent via-outline-variant to-primary-container/30"></div>
+<h2 class="font-headline-xl text-headline-xl text-primary whitespace-nowrap px-4">CORE_STACK</h2>
+<div class="h-[1px] flex-grow bg-gradient-to-l from-transparent via-outline-variant to-primary-container/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-margin-md">
+<!-- Software Skills Card -->
+<div class="glass-card p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-outline-variant select-none">01 // CREATIVE</div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary-container text-4xl">movie_edit</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Software Mastery</h3>
+</div>
+<div class="space-y-6">
+<!-- Skill Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>ADOBE PREMIERE PRO &amp; AFTER EFFECTS</span>
+<span class="text-primary-container">98%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-[98%] shadow-[0_0_10px_rgba(0,242,255,0.4)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>DAVINCI RESOLVE</span>
+<span class="text-primary-container">92%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-[92%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>PHOTOSHOP &amp; ILLUSTRATOR</span>
+<span class="text-primary-container">88%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-[88%]"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">CapCut</span>
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">Canva</span>
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">Motion Graphics</span>
+</div>
+</div>
+</div>
+<!-- Coding Skills Card -->
+<div class="glass-card p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-outline-variant select-none">02 // TECHNICAL</div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl">terminal</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Development</h3>
+</div>
+<div class="space-y-6">
+<!-- Skill Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>HTML5 / CSS3 / TAILWIND</span>
+<span class="text-secondary">95%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-secondary-container to-secondary w-[95%] shadow-[0_0_10px_rgba(182,0,248,0.4)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>JAVASCRIPT (ES6+)</span>
+<span class="text-secondary">82%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-secondary-container to-secondary w-[82%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span>PYTHON</span>
+<span class="text-secondary">75%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-gradient-to-r from-secondary-container to-secondary w-[75%]"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">React</span>
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">Node.js</span>
+<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 rounded-full">UI Design</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Section: The Cinematic Archive -->
+<section class="space-y-gutter" id="portfolio">
+<div class="flex items-center gap-4 mb-12">
+<div class="h-[1px] flex-grow bg-gradient-to-r from-transparent via-outline-variant to-secondary-container/30"></div>
+<h2 class="font-headline-xl text-headline-xl text-primary whitespace-nowrap px-4">SELECTED_WORKS</h2>
+<div class="h-[1px] flex-grow bg-gradient-to-l from-transparent via-outline-variant to-secondary-container/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Project Card 1 -->
+<div class="group relative glass-card rounded-xl overflow-hidden aspect-[4/5] flex flex-col justify-end p-6">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40" data-alt="A cinematic still of a futuristic holographic interface floating in a dark laboratory setting. Glowing cyan and purple energy lines create a 3D architectural blueprint. The lighting is moody and focused, with soft lens flares and a shallow depth of field. High-end cyberpunk aesthetic with obsidian surfaces and sharp neon reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2mck-xgQAQW2GRArKHGuzQXHja7kFs8ArjxZi-ZviD269_nACk4pgLpQHb6BzWlHgWIpxu9FQVpLrA7CEhNNCIYHho0l-IH0JbwmKRslmxdGKFjg5zZL2SidBZ-nFWDCV2BZF2ltIWYMci83E1w06x23JniNaSBl2fA99TXnRLpT_e6hz3RLuF-a5beWAtB1B8mJQ2M9lG9-bYXq1UXx7k9Rs0K8XUJ7te_I-2H-eo1t33ASinLF8vIpfvCez73M5Wp_ih_9qSsbe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="relative z-10 space-y-3">
+<span class="font-label-sm text-label-sm text-primary-container tracking-widest uppercase bg-primary-container/10 px-2 py-1 rounded">Visual Effects</span>
+<h4 class="font-headline-md text-headline-md text-primary">PROJECT_NEON</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            A high-fidelity motion graphics study exploring the intersection of light and digital architecture.
+                        </p>
+<div class="flex gap-4 pt-2">
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">play_circle</span>
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">open_in_new</span>
+</div>
+</div>
+<div class="absolute inset-0 border border-white/0 group-hover:border-primary-container/30 transition-colors duration-500 rounded-xl pointer-events-none"></div>
+</div>
+<!-- Project Card 2 -->
+<div class="group relative glass-card rounded-xl overflow-hidden aspect-[4/5] flex flex-col justify-end p-6 md:translate-y-12">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40" data-alt="A macro shot of a sleek, transparent glass computer chip illuminated from beneath by intense violet and magenta light. Micro-circuitry is visible through the translucent material. The background is a deep, starry black with bokeh light particles. The mood is sophisticated, technical, and premium, representing advanced software engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3DwnLDv2G50SLMG5Ml1PUEEN1QfH0kqEo4owFoEbUspZ_JZGJy2AarlTKYaJ7QNBVtgVb5VRT892Injjo6cHmEVwOAV_KUt7sN4vVLa7kKsqJDI_ocN_2u105VTrxN7b7aqT_Bg94attJG7t77973zIoIbHjMdCfgDsy0hHYw89v2aPxLGbshT2s0p5qKYKkkDqEVKyw-Zva2LQZIYfXMMU4ZL8LNehmJ-6FMpMPLjI4UFAZFcf0JDhU3rWJUTjQxWOECbPH7lnZJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="relative z-10 space-y-3">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest uppercase bg-secondary-container/10 px-2 py-1 rounded">Web App</span>
+<h4 class="font-headline-md text-headline-md text-primary">CYBER_DASH</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            Custom React-based dashboard for real-time telemetry tracking in virtual environments.
+                        </p>
+<div class="flex gap-4 pt-2">
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">play_circle</span>
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">code</span>
+</div>
+</div>
+<div class="absolute inset-0 border border-white/0 group-hover:border-secondary-container/30 transition-colors duration-500 rounded-xl pointer-events-none"></div>
+</div>
+<!-- Project Card 3 -->
+<div class="group relative glass-card rounded-xl overflow-hidden aspect-[4/5] flex flex-col justify-end p-6">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40" data-alt="Abstract 3D liquid metal waves flowing across a dark canvas, reflecting vibrant teal and electric indigo light. The texture is smooth and glossy, creating intricate highlights and shadows. The composition is dynamic and fluid, evoking a sense of modern digital artistry and high-end video editing transitions. Clean, professional, and visually striking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD39RPSJS91SFBaZfajOG3iUPXx7zSz2Fr41CEQ6zFe9gl6_72Ts4wUemLIUMV-A0Iqqpn6aIypyYIlZo6MWttrscvG-U9nkExo1yYL5C2b8xh3r9fTQmVH1SLtH3Nf_main3cCgSX5b30-s8WlgMbS-cBfzEnUdWsGH3i98R-Z_LKK86xVGJ6pWcZCMAprQUxARhDpVC0hdkQ96cei6oQ-DcCD0d-jXC4occ2XV0CaVN9Qp4aVsHUJwGDRlIvbOibY-fixLDV2-SLT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="relative z-10 space-y-3">
+<span class="font-label-sm text-label-sm text-on-tertiary-container tracking-widest uppercase bg-tertiary-container/10 px-2 py-1 rounded">Cinematography</span>
+<h4 class="font-headline-md text-headline-md text-primary">ORBIT_STUDY</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            A narrative video piece exploring the loneliness of deep-space exploration through abstract visuals.
+                        </p>
+<div class="flex gap-4 pt-2">
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">play_circle</span>
+<span class="material-symbols-outlined text-primary group-hover:neon-text-glow cursor-pointer transition-all">movie</span>
+</div>
+</div>
+<div class="absolute inset-0 border border-white/0 group-hover:border-primary-fixed/30 transition-colors duration-500 rounded-xl pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Dynamic CTA -->
+<section class="pt-margin-lg">
+<div class="glass-card rounded-xl p-margin-md text-center relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-container/10 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-container/10 rounded-full blur-[100px]"></div>
+<h3 class="font-display-lg text-headline-xl text-primary mb-6">READY_FOR_NEXT_LEVEL?</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    Currently accepting high-impact creative projects and engineering collaborations. Let's build the future interface together.
+                </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<a href="https://wa.me/201282459674" target="_blank"><button class="px-8 py-4 bg-gradient-to-r from-primary-container to-secondary-container text-on-primary font-label-md rounded-full hover:scale-105 transition-transform hover:shadow-[0_0_20px_rgba(0,242,255,0.4)]">
+                        INITIATE_CONTACT
+                    </button></a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Cluster -->
+<footer class="w-full py-12 border-t border-outline-variant/20 bg-gradient-to-t from-surface-container-high to-transparent mt-margin-lg">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-margin-lg gap-gutter w-full">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-primary mb-2">M. ELDESOUKY</span>
+<span class="font-label-md text-label-md uppercase tracking-[0.2em] text-on-surface-variant">© 2024 ELDESOUKY HOLOGRAPHIC STUDIOS</span>
+</div>
+<div class="flex gap-6">
+    <a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="https://youtube.com/shorts/V6QMG1nolyE?si=V-8nLoMwHAh5ss7L">
+<span class="material-symbols-outlined">play_circle</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="mailto:eldesoukyedit2@gmail.com">
+<span class="material-symbols-outlined">
+motion_photos_on
+</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="mailto:eldesoukyedit2@gmail.com">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+<div class="font-label-sm text-outline tracking-widest">
+                LAT: 30.0444 // LONG: 31.2357
+            </div>
+</div>
+</footer>
+</body></html>

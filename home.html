@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mohamed ElDesouky | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-primary": "#00363a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#74f5ff",
+                        "primary-container": "#00f2ff",
+                        "surface": "#131313",
+                        "surface-variant": "#353534",
+                        "on-secondary": "#520072",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "background": "#131313",
+                        "secondary": "#ebb2ff",
+                        "on-primary-container": "#006a71",
+                        "outline-variant": "#3a494b",
+                        "secondary-container": "#b600f8",
+                        "outline": "#849495",
+                        "on-secondary-fixed": "#320047",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed": "#002022",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#2f3131",
+                        "on-error": "#690005",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#e1fdff",
+                        "tertiary-container": "#dbdbdb",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-secondary-container": "#fff6fc",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-highest": "#353534",
+                        "surface-tint": "#00dbe7",
+                        "on-tertiary-container": "#5e6060",
+                        "surface-container": "#201f1f",
+                        "tertiary": "#f7f8f8",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#00696f",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#f8d8ff"
+                },
+                "fontFamily": {
+                        "headline-xl": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-md": ["Space Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Space Mono"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-xl-mobile": ["Space Grotesk"]
+                }
+              },
+            },
+          }
+    </script>
+
+    <style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .holographic-glow {
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15), inset 0 0 20px rgba(182, 0, 248, 0.1);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .break-words-mobile {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;}
+        .particle-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen overflow-x-hidden">
+
+<!-- Navigation -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 rounded-[2rem] border border-outline-variant/30 bg-surface/60 backdrop-blur-xl shadow-2xl">
+    <div class="flex justify-between items-center px-6 md:px-8 py-3">
+        <!-- Logo -->
+        <div class="font-display-lg text-lg md:text-headline-md tracking-widest text-primary dark:text-primary-container whitespace-nowrap">
+            M. ELDESOUKY
+        </div>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-medium text-primary-container border-b-2 border-primary-container pb-1 transition-all" href="#">Home</a>
+            <a class="font-medium text-on-surface-variant hover:text-primary transition-colors" href="skills.html">Skills</a>
+            <a class="font-medium text-on-surface-variant hover:text-primary transition-colors" href="content.html">Contact</a>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="flex items-center gap-4">
+            <a href="https://wa.me/201282459674" target="_blank" class="hidden sm:block">
+                <button class="bg-primary-container text-on-primary-container px-5 py-2 rounded-full font-label-md uppercase tracking-wider hover:scale-105 transition-all text-sm">
+                    Connect
+                </button>
+            </a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-toggle" class="md:hidden text-primary p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full mt-2 p-4 bg-surface/95 border border-outline-variant/30 rounded-2xl backdrop-blur-2xl">
+        <div class="flex flex-col gap-4 text-center">
+            <a class="py-2 text-primary border-b border-primary/20" href="#">Home</a>
+            <a class="py-2 text-on-surface-variant hover:text-primary" href="skills.html">Skills</a>
+            <a class="py-2 text-on-surface-variant hover:text-primary" href="content.html">Contact</a>
+            <a href="https://wa.me/201282459674" class="sm:hidden bg-primary-container text-on-primary-container py-3 rounded-xl font-bold uppercase">
+                Connect Now
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<main class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+        <div class="absolute inset-0 particle-bg opacity-30"></div>
+        <div class="absolute top-1/4 -left-20 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-secondary-container/20 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-1/4 -right-20 w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-primary-container/10 blur-[100px] rounded-full"></div>
+    </div>
+
+    <div class="container mx-auto px-6 md:px-20 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+            <!-- Content Left -->
+            <div class="flex-1 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary-container/30 bg-primary-container/5 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                    <span class="font-label-md text-primary-container text-[10px] md:text-xs tracking-[0.2em] uppercase">Status: Designing the Future</span>
+                </div>
+                <h1 class="font-display-lg text-4xl md:text-7xl lg:text-[80px] text-primary mb-6 leading-tight">
+                    Mohamed <br class="hidden lg:block"/> ElDesouky
+                </h1>
+                <p class="text-on-surface-variant max-w-xl mb-10 text-sm md:text-lg">
+                    Editor • Graphic Designer • Web Developer. <br/>
+                    Crafting high-fidelity digital experiences through cinematic motion and futuristic architectural code.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <a href="https://drive.google.com/drive/folders/1QNvyA4EdHfvJ6aUdc_lETvvNm-zCFPRe?usp=drive_link"><button class="px-6 md:px-8 py-3 md:py-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary font-bold shadow-lg hover:scale-105 transition-all">
+                        View Portfolio
+                    </button></a>
+                    <a href="about me .html"><button class="px-6 md:px-8 py-3 md:py-4 rounded-lg border border-outline text-primary hover:bg-white/5 transition-all">
+                        About Me
+                    </button></a>
+                </div>
+            </div>
+
+<!-- Right Visual: Holographic Frame -->
+<div class="flex-1 relative group">
+    <!-- هنا بتتحكم في حجم الإطار الخارجي (العرض والارتفاع) -->
+    <!-- w-[320px] للعرض و h-[450px] للارتفاع في الموبايل -->
+    <!-- md:w-[400px] و md:h-[550px] في الشاشات الأكبر -->
+    <div class="relative w-[300px] h-[400px] md:w-[450px] md:h-[600px] mx-auto">
+        
+        <!-- الزوايا الزخرفية (Corner Brackets) -->
+        <div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-primary-container/60"></div>
+        <div class="absolute -top-4 -right-4 w-12 h-12 border-t-2 border-r-2 border-primary-container/60"></div>
+        <div class="absolute -bottom-4 -left-4 w-12 h-12 border-b-2 border-l-2 border-secondary-container/60"></div>
+        <div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-secondary-container/60"></div>
+
+        <!-- إطار الصورة (Main Frame) -->
+        <div class="w-full h-full glass-panel holographic-glow overflow-hidden relative group-hover:border-primary-container/40 transition-all duration-500">
+            <!-- أهم جزء: أبعاد الصورة نفسها -->
+            <!-- object-cover بتخلي الصورة تملأ الإطار بالكامل من غير ما تتمط -->
+            <!-- object-top بتخلي التركيز على راس الشخص لو الصورة طويلة -->
+            <img class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 opacity-80 group-hover:scale-110" 
+                 src="WhatsApp Image 2026-04-06 at 11.41.27 PM (1).jpeg" 
+                 alt="Mohamed ElDesouky"/>
+            
+            <!-- تأثير الخطوط (Scanlines) اللي فوق الصورة -->
+            <div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</main>
+<!-- Footer Component -->
+<footer class="w-full py-12 border-t border-outline-variant/20 bg-surface-container-lowest relative z-10 bg-gradient-to-t from-surface-container-high to-transparent">
+<div class="container mx-auto flex flex-col md:flex-row justify-between items-center px-margin-lg gap-gutter">
+<div class="font-label-md text-[10px] sm:text-label-md uppercase tracking-[0.1em] sm:tracking-[0.2em] text-secondary text-center px-4 leading-relaxed">
+    © 2024 ELDESOUKY <br class="block sm:hidden"> HOLOGRAPHIC STUDIOS
+</div>
+<div class="flex items-center gap-8">
+    <a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="https://youtube.com/shorts/V6QMG1nolyE?si=V-8nLoMwHAh5ss7L">
+<span class="material-symbols-outlined">play_circle</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="mailto:eldesoukyedit2@gmail.com">
+<span class="material-symbols-outlined">
+motion_photos_on
+</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary-container hover:drop-shadow-[0_0_8px_rgba(182,0,248,0.8)] transition-all" href="mailto:eldesoukyedit2@gmail.com">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+    // JavaScript للتحكم في القائمة
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = menuToggle.querySelector('span');
+
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        
+        // تغيير الأيقونة من Menu إلى Close
+        if (mobileMenu.classList.contains('active')) {
+            menuIcon.textContent = 'close';
+        } else {
+            menuIcon.textContent = 'menu';
+        }
+    });
+
+    // إغلاق القائمة عند الضغط على أي رابط
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            menuIcon.textContent = 'menu';
+        });
+    });
+</script>
+
+</body>
+</html>

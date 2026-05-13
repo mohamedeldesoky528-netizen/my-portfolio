@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "primary-container": "#00f2ff",
+                        "secondary-container": "#b600f8",
+                        "surface": "#131313",
+                        "background": "#131313",
+                        "secondary": "#ebb2ff",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#b9cacb",
+                        "outline-variant": "#3a494b",
+                        "primary-fixed": "#74f5ff",
+                        "secondary-fixed": "#f8d8ff"
+                },
+                "spacing": {
+                        "gutter": "24px",
+                },
+                "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "label-sm": ["Space Mono"],
+                        "display-lg": ["Space Grotesk"]
+                }
+              },
+            },
+          }
+    </script>
+    <style>
+        body { background-color: #0e0e0e; color: #e5e2e1; overflow-x: hidden; }
+        .holographic-card {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+        #mobile-menu.active { display: flex; }
+    </style>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-black">
+
+<div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-container/10 blur-[120px] rounded-full"></div>
+    <div class="absolute inset-0 scanline opacity-30"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 rounded-full border border-outline-variant/30 bg-surface/60 backdrop-blur-xl shadow-2xl">
+    <div class="flex justify-between items-center px-8 py-3">
+        <div class="font-display-lg text-[18px] md:text-2xl tracking-widest text-primary-container">M. ELDESOUKY</div>
+        
+        <div class="hidden md:flex items-center gap-8">
+            <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="home.html">Home</a>
+            <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="skills.html">Skills</a>
+            <a class="text-primary-container border-b-2 border-primary-container pb-1" href="content.html">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="https://wa.me/201282459674" target="_blank" class="hidden sm:block">
+                <button class="bg-primary-container text-black px-6 py-2 rounded-full font-bold text-xs uppercase hover:scale-105 transition-all">Connect</button>
+            </a>
+            <button id="menu-btn" class="md:hidden text-primary-container">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden flex-col absolute top-full left-0 w-full mt-2 p-6 rounded-2xl bg-surface/95 backdrop-blur-2xl border border-outline-variant/30 text-center gap-4 shadow-2xl">
+        <a class="text-on-surface-variant text-lg py-2" href="home.html">Home</a>
+        <a class="text-on-surface-variant text-lg py-2" href="skills.html">Skills</a>
+        <a class="text-primary-container text-lg py-2 font-bold" href="content.html">Contact</a>
+    </div>
+</nav>
+
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-24">
+    
+    <!-- Header -->
+    <div class="text-center mb-16 space-y-4">
+        <h1 class="text-[42px] leading-tight md:text-7xl lg:text-8xl font-display-lg font-bold text-on-surface tracking-tighter">
+            INITIATE <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-secondary">CONTACT</span>
+        </h1>
+        <p class="text-sm md:text-lg text-on-surface-variant max-w-2xl mx-auto opacity-80">
+            Ready to transform your vision into a holographic reality. Reach out through the encrypted channels below.
+        </p>
+    </div>
+
+    <!-- Bento Grid Updated with your Code -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter w-full max-w-7xl">
+        
+        <!-- Primary Contact Channel (With your Decorations) -->
+        <div class="md:col-span-8 group relative holographic-card rounded-xl p-8 overflow-hidden transition-all duration-500 hover:scale-[1.01] hover:border-primary-container/40">
+            <div class="flex flex-col h-full justify-between gap-12">
+                <div class="space-y-2">
+                    <span class="material-symbols-outlined text-primary-container text-4xl" data-icon="hub">hub</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Direct Uplink</h2>
+                </div>
+                <div class="space-y-6">
+                    <a class="flex items-center gap-6 group/item" href="mailto:eldesoukyedit2@gmail.com">
+                        <div class="w-12 h-12 rounded-full border border-primary-container/30 flex items-center justify-center bg-primary-container/5 group-hover/item:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container" data-icon="alternate_email">alternate_email</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Email Protocol</p>
+                            <p class="font-headline-md text-lg md:text-headline-md text-primary truncate">eldesoukyedit2@gmail.com</p>
+                        </div>
+                    </a>
+                    <a class="flex items-center gap-6 group/item" href="https://wa.me/201282459674" target="_blank">
+                        <div class="w-12 h-12 rounded-full border border-primary-container/30 flex items-center justify-center bg-primary-container/5 group-hover/item:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container" data-icon="settings_input_antenna">settings_input_antenna</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Mobile Frequency</p>
+                            <p class="font-headline-md text-lg md:text-headline-md text-primary">01282459674</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Your Visual Decoration Code -->
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 border border-primary-container/10 rounded-full"></div>
+            <div class="absolute -bottom-16 -right-16 w-40 h-40 border border-primary-container/5 rounded-full"></div>
+        </div>
+
+        <!-- Your Social Links / Holographic Frames Code -->
+        <div class="md:col-span-4 flex flex-col gap-gutter">
+            <!-- WhatsApp -->
+            <a class="flex-1 holographic-card rounded-xl p-6 group transition-all duration-300 hover:bg-primary-container/5 border-l-4 border-l-green-500/50" href="https://wa.me/201283551614" target="_blank">
+                <div class="flex justify-between items-start">
+                    <div class="space-y-1">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Instant Message</span>
+                        <p class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">WhatsApp</p>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl text-primary/30 group-hover:text-primary transition-all" data-icon="chat_bubble">chat_bubble</span>
+                </div>
+            </a>
+            <!-- YouTube -->
+            <a class="flex-1 holographic-card rounded-xl p-6 group transition-all duration-300 hover:bg-secondary-container/5 border-l-4 border-l-red-500/50" href="https://youtube.com/@eldesoukyedit-videoeditor?si=t9PN6ah3jvsrreOA" target="_blank">
+                <div class="flex justify-between items-start">
+                    <div class="space-y-1">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Visual Broadcast</span>
+                        <p class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary-fixed transition-colors">YouTube</p>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl text-primary/30 group-hover:text-secondary-fixed transition-all" data-icon="videocam">videocam</span>
+                </div>
+            </a>
+            <!-- TikTok -->
+            <a class="flex-1 holographic-card rounded-xl p-6 group transition-all duration-300 hover:bg-on-surface/5 border-l-4 border-l-primary-container/50" href="https://www.tiktok.com/@eldesoukyedit?_r=1&_t=ZS-96KVFngRo1c" target="_blank">
+                <div class="flex justify-between items-start">
+                    <div class="space-y-1">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Motion Stream</span>
+                        <p class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-fixed transition-colors">TikTok</p>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl text-primary/30 group-hover:text-primary-fixed transition-all" data-icon="dynamic_feed">dynamic_feed</span>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Start Project Section -->
+    <div class="mt-20 w-full max-w-2xl text-center space-y-8">
+        <p class="font-label-md text-xs md:text-label-md text-on-surface-variant tracking-[0.2em] uppercase">Connect directly for project inquiries</p>
+        <br>
+        <a href="https://wa.me/201282459674" target="_blank"><button class="px-12 py-5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-black font-bold hover:scale-105 transition-all shadow-[0_0_30px_rgba(0,242,255,0.3)]">
+            START A PROJECT
+        </button></a>
+    </div>
+</main>
+
+<footer class="w-full py-12 border-t border-outline-variant/10">
+    <div class="flex flex-col md:flex-row justify-between items-center px-8 md:px-20 gap-8">
+        <div class="font-display-lg text-xl tracking-widest text-primary-container">M. ELDESOUKY</div>
+        <div class="text-[10px] md:text-xs uppercase tracking-[0.2em] text-secondary text-center leading-relaxed">
+            © 2024 ELDESOUKY <br class="sm:hidden"> HOLOGRAPHIC STUDIOS
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>

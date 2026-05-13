@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>M. ELDESOUKY | About</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00f2ff",
+                        "secondary-container": "#b600f8",
+                        "surface": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#b9cacb",
+                        "outline-variant": "#3a494b",
+                        "primary": "#e1fdff",
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-lg": "80px"
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #0e0e0e; color: #e5e2e1; overflow-x: hidden; }
+        .holographic-glow { box-shadow: 0 0 30px rgba(0, 242, 255, 0.15); }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.03) 50%);
+            background-size: 100% 4px;
+        }
+        .neon-border { border: 1px solid rgba(0, 242, 255, 0.3); position: relative; }
+        .float-animation { animation: floating 6s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        #mobile-menu.active { display: flex; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl z-50 rounded-full border border-outline-variant/30 bg-surface/60 backdrop-blur-xl shadow-2xl">
+    <div class="flex justify-between items-center px-6 py-3">
+        <div class="font-bold text-lg md:text-2xl tracking-widest text-primary">M. ELDESOUKY</div>
+        
+        <div class="hidden md:flex items-center gap-8">
+            <a class="text-primary-container border-b-2 border-primary-container pb-1" href="home.html">Home</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="skills.html">Skills</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="content.html">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/201282459674" target="_blank" class="hidden sm:block">
+                <button class="bg-primary-container text-black px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider hover:scale-105 transition-all">Connect</button>
+            </a>
+            <button id="menu-btn" class="md:hidden text-primary-container p-2">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden flex-col absolute top-full left-0 w-full mt-2 p-6 rounded-2xl bg-surface/95 backdrop-blur-2xl border border-outline-variant/30 text-center gap-4 shadow-2xl">
+        <a class="text-primary-container text-lg py-2 font-bold" href="home.html">Home</a>
+        <a class="text-on-surface-variant text-lg py-2" href="skills.html">Skills</a>
+        <a class="text-on-surface-variant text-lg py-2" href="content.html">Contact</a>
+    </div>
+</nav>
+
+<!-- Main Content مع تفعيل الـ Hover Scale -->
+<main class="relative min-h-screen pt-32 pb-20 px-6 md:px-margin-lg overflow-x-hidden flex items-center justify-center">
+    
+    <!-- Background Elements -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[150px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-gutter items-center">
+        
+        <!-- LEFT SIDE: Text Box (Added Hover Scale) -->
+        <div class="group flex flex-col gap-6 p-10 rounded-xl bg-surface-container-low/40 backdrop-blur-2xl border border-white/10 holographic-glow scanline relative float-animation transition-all duration-500 hover:scale-[1.02] hover:bg-surface-container-low/60">
+            <!-- Corner Brackets -->
+            <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-primary-container/50"></div>
+            <div class="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-primary-container/50"></div>
+            
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary-container">person</span>
+                <span class="text-xs text-primary-container tracking-[0.3em] uppercase">Identity Profile</span>
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-bold text-primary leading-tight">
+                Creative Visionary & Digital Architect
+            </h1>
+
+            <div class="space-y-4 text-on-surface-variant leading-relaxed">
+                <p>I'm Mohamed ElDesouky, a creative video editor and digital creator specialized in building cinematic experiences.</p>
+            </div>
+
+            <div class="mt-4 flex gap-4">
+                <div class="px-4 py-2 bg-primary/10 border border-primary/30 rounded-lg flex items-center gap-2 transition-colors group-hover:border-primary-container">
+                    <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                    <span class="text-xs text-primary">System Status: Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Personal Image (Fixed Hover Scale) -->
+        <div class="flex justify-center items-center relative group order-first lg:order-last mb-12 lg:mb-0">
+            <!-- Outer Aura -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-primary-container/20 via-secondary-container/20 to-transparent blur-3xl scale-125 opacity-50 transition-opacity group-hover:opacity-80"></div>
+            
+            <!-- Custom Futuristic Frame (The Hover Core) -->
+            <div class="relative w-full max-w-md aspect-[4/5] rounded-[2rem] overflow-hidden neon-border transition-transform duration-700 ease-out hover:scale-105 shadow-[0_0_50px_rgba(0,242,255,0.3)] hover:shadow-[0_0_70px_rgba(0,242,255,0.5)]">
+                <img alt="Mohamed ElDesouky" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="WhatsApp Image 2026-04-06 at 11.41.27 PM.jpeg">
+                
+                <!-- Interface Overlay -->
+                <div class="absolute inset-0 pointer-events-none border-[12px] border-surface/40 backdrop-blur-[1px] transition-all group-hover:border-surface/20"></div>
+                
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-4/5 h-1 bg-white/10 overflow-hidden">
+                    <div class="h-full bg-primary-container w-2/3 animate-[pulse_2s_infinite]"></div>
+                </div>
+            </div>
+
+            <!-- Floating UI Labels (Added interaction) -->
+            <div class="absolute -right-4 top-1/4 p-4 bg-surface/80 backdrop-blur-md border border-primary/40 rounded-lg shadow-xl float-animation z-20 transition-transform group-hover:translate-x-2" style="animation-delay: 1s;">
+                <div class="text-xs text-primary font-bold">VIDEO EDITOR</div>
+            </div>
+            <div class="absolute -left-4 bottom-1/4 p-4 bg-surface/80 backdrop-blur-md border border-secondary/40 rounded-lg shadow-xl float-animation z-20 transition-transform group-hover:-translate-x-2" style="animation-delay: 2s;">
+                <div class="text-xs text-secondary font-bold">AI SPECIALIST</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="w-full py-10 border-t border-outline-variant/20 bg-surface flex flex-col md:flex-row justify-between items-center px-8 md:px-margin-lg gap-6">
+    <div class="font-bold tracking-widest text-primary">ELDESOUKY STUDIOS</div>
+    <div class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant text-center">
+        © 2024 ELDESOUKY HOLOGRAPHIC STUDIOS
+    </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
